@@ -1,0 +1,47 @@
+//https://www.codewars.com/kata/5601409514fc93442500010b
+
+#include <iostream>
+
+using namespace std;
+
+
+int ocena[50];
+double srednia;
+double suma_ocen_pozostalych;
+int oceny_uczniow;
+int ocena_ucznia_sprawdzajacego;
+int suma_wszystkich_ocen;
+
+int main()
+{
+
+cout << "Ilu uczniow liczy Twoja klasa (nie uwzgledniajac Ciebie): "; //okreslenie ile uczniow liczy klasa
+cin >> oceny_uczniow; 
+
+for (int i=0; i<oceny_uczniow ;i++)
+{
+    cout << "Podaj ocene dla " << i+1 << " ucznia: "; //wypisanie uczniow
+    cin >> ocena[i]; //wrzucenie ocen do zmiennej "ocena"
+    suma_ocen_pozostalych = suma_ocen_pozostalych + ocena[i]; //wyliczenie sumy ocen uczniow
+}
+
+cout << endl << "Podaj teraz swoja ocene: ";
+cin >> ocena_ucznia_sprawdzajacego;
+
+suma_wszystkich_ocen = suma_ocen_pozostalych + ocena_ucznia_sprawdzajacego;
+
+srednia = suma_wszystkich_ocen / oceny_uczniow + 1; //wyliczenie sredniej ocen
+
+system ("cls"); //Czysci zawartosc ekranu
+
+if(srednia < ocena_ucznia_sprawdzajacego)
+{
+    cout << "Twoja ocena jest wyzsza niz srednia";
+}
+else 
+{
+    cout << "Twoja ocena nie jest wyzsza od sredniej";
+}
+
+return 0;
+}
