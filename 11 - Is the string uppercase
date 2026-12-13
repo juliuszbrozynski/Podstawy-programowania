@@ -1,0 +1,36 @@
+// https://www.codewars.com/kata/56cd44e1aa4ac7879200010b
+
+#include <iostream>
+
+using namespace std;
+
+char zdanie[500]; //tutaj bedzie zdanie ale kazda z liter jest rozdzielona w tablicy
+bool mala_litera = false; //okresla czy mala litera znajduje sie w zdaniu
+
+int main()
+{
+
+cout << "Weryfikator sprawdzajacy czy zdania sa zapisane wylacznie wielkimi literami" << endl;
+
+cout << "Wpisz dowolne zdanie: ";
+cin.getline (zdanie, 500); //utworzone prze uzytkownika zdanie zostaje na litery
+
+
+for(int i=0; i<=zdanie[i] ;i++) //petla if pozwalajaca na weryfikacje czy kazda z liter nie jest przypadkiem napisana mala litera
+{
+if(zdanie[i] >= 'a' && zdanie[i] <= 'z') //weryfikacja czy litera nie nalezy do zbioru od a do z
+{
+    cout << "Zdanie zawiera mala litere"; //wiadomosc jezeli zdanie zawiera mala litere
+    mala_litera = true; //jezeli wykryje mala litere to zmienia sie na true
+    break; //Jezeli mala litera zostanie wykryta to calosc petli zostaje zatrzymana
+}
+}
+
+
+if(mala_litera == false) //weryfikuje czy po wykonanej petli mala_litera na pewno jest w statusie false
+{
+    cout << "Napisane zgodnie z zalozeniami"; //wiadomosc jezeli mala_litera jest w statusie false
+}
+
+      return 0;
+}
